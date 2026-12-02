@@ -27,7 +27,7 @@ if (leadForm) leadForm.addEventListener('submit', async (e) => {
   if (data._honey) return;
   btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending…';
   try {
-    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 12000);
+    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 9000);
     const res = await fetch('https://formsubmit.co/ajax/kliqzeroutreach@gmail.com', {
       method: 'POST', signal: ctrl.signal,
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -36,11 +36,11 @@ if (leadForm) leadForm.addEventListener('submit', async (e) => {
     clearTimeout(t);
     const json = await res.json().catch(() => ({}));
     if (!res.ok || String(json.success) === 'false') throw new Error(json.message || res.status);
-    leadForm.reset(); ok.hidden = false;
+    leadForm.reset(); ok.hidden = false; ok.scrollIntoView({block:'nearest',behavior:'smooth'});
   } catch (_) {
     const body = `Name: ${data.name}\nEmail: ${data.email}\nBusiness: ${data.business || '-'}\n\n${data.message}`;
     mail.href = 'mailto:kliqzeroutreach@gmail.com?subject=' + encodeURIComponent('Project enquiry from ' + data.name) + '&body=' + encodeURIComponent(body);
-    err.hidden = false;
+    err.hidden = false; err.scrollIntoView({block:'nearest',behavior:'smooth'});
   } finally { btn.disabled = false; btn.textContent = label; }
 });
 if (new URLSearchParams(location.search).get('sent') === '1') {
