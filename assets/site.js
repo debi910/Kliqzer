@@ -21,7 +21,14 @@ const leadForm = $('#lead-form');
 if (leadForm) leadForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = leadForm.querySelector('button[type=submit]');
-  const ok = $('#sent'), err = $('#send-err'), mail = $('#send-mail');
+  const msg = (id, cls, html) => {
+    let el = $('#' + id);
+    if (!el) { el = document.createElement('p'); el.id = id; el.className = cls; el.hidden = true; el.innerHTML = html; leadForm.appendChild(el); }
+    return el;
+  };
+  const ok = msg('sent', 'sent', "Thanks, your enquiry is in. We'll reply within one business day.");
+  const err = msg('send-err', 'sent sent-err', 'The form couldn\'t send just now. <a id="send-mail" href="mailto:kliqzeroutreach@gmail.com">Email your enquiry instead</a>; we\'ve filled it in for you.');
+  const mail = err.querySelector('a');
   ok.hidden = true; err.hidden = true;
   const data = Object.fromEntries(new FormData(leadForm));
   if (data._honey) return;
