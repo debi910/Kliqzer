@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wagon Wash — concept mobile grooming site by Kliqzer Tech</title>
+<meta name="description" content="A concept website for a fictional mobile dog grooming van, designed by Kliqzer Tech.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#127C83;--deep:#0B4B55;--sun:#FFC94A;--ink:#10262A;--muted:#4F6468;--bg:#F3FAFA;--line:#D7EAEA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.demo{background:#1E1428;color:#fff;font-size:.86rem;text-align:center;padding:9px 14px}
+.demo a{color:#D9C9EE;font-weight:700}
+.top{background:var(--teal);color:#fff;padding-bottom:90px;border-radius:0 0 40px 40px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-family:"Baloo 2";font-weight:800;font-size:1.5rem;text-decoration:none}
+.btn{display:inline-block;background:var(--sun);color:var(--ink);text-decoration:none;font-weight:700;padding:.8em 1.4em;border-radius:999px;border:0;cursor:pointer;font-size:1rem;font-family:inherit;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:30px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem)}
+.hero p{opacity:.9;font-size:1.15rem;margin:16px 0 26px;max-width:520px}
+.van{width:100%;max-width:420px;margin:0 auto}
+.check{background:#fff;color:var(--ink);border-radius:24px;padding:26px;margin-top:-60px;box-shadow:0 30px 60px -36px rgba(11,75,85,.6);position:relative}
+.check h2{font-size:1.7rem;color:var(--deep)}
+.check form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.check input{flex:1;min-width:180px;font:inherit;padding:.75em 1em;border-radius:12px;border:2px solid var(--line)}
+.check input:focus{outline:none;border-color:var(--teal)}
+.check .btn{background:var(--teal);color:#fff}
+.result{margin-top:14px;font-weight:600;min-height:28px}
+.result.ok{color:#11806A}.result.no{color:#B54708}
+.small{font-size:.82rem;color:var(--muted);margin-top:6px}
+section{padding:70px 0}
+.head{max-width:620px;margin-bottom:32px}
+.head h2{font-size:clamp(2rem,3.8vw,2.8rem);color:var(--deep)}
+.head p{color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.how div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.how b{display:block;font-family:"Baloo 2";font-size:1.4rem;color:var(--teal)}
+.how p{color:var(--muted);font-size:.95rem}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.item{display:flex;justify-content:space-between;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.item span{color:var(--muted);font-size:.92rem;display:block}
+.item strong{font-family:"Baloo 2";font-size:1.5rem;color:var(--deep);white-space:nowrap}
+.cta{background:var(--deep);color:#fff;border-radius:28px;padding:44px;text-align:center}
+.cta h2{font-size:clamp(2rem,4vw,2.8rem)}
+.cta p{opacity:.85;margin:10px 0 22px}
+footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.9rem}
+@media (max-width:820px){.hero,.how,.menu{grid-template-columns:1fr}.van{max-width:300px}}
+</style>
+</head>
+<body>
+<div class="demo">Concept site by <a href="../../">Kliqzer Tech</a>. Wagon Wash is a fictional business made to show what a mobile grooming site can do. <a href="../../#contact">Want one like this?</a></div>
+
+<div class="top">
+  <div class="wrap">
+    <nav><a class="logo" href="#">Wagon Wash 🚐</a><a class="btn" href="#book">Book the van</a></nav>
+    <div class="hero">
+      <div>
+        <h1>The grooming salon that parks in your driveway.</h1>
+        <p>Warm-water hydrobath, full groom and nail trim in our fully fitted van. No car trips, no waiting rooms, no stressed pups.</p>
+        <a class="btn" href="#area">Do you come to me? →</a>
+      </div>
+      <svg class="van" viewBox="0 0 320 200" aria-hidden="true">
+        <rect x="20" y="50" width="230" height="100" rx="18" fill="#FFC94A"/>
+        <path d="M250 80 h30 a20 20 0 0 1 20 20 v50 h-50z" fill="#FFE08F"/>
+        <rect x="262" y="90" width="26" height="22" rx="4" fill="#0B4B55" opacity=".55"/>
+        <rect x="40" y="70" width="120" height="44" rx="10" fill="#fff" opacity=".9"/>
+        <text x="100" y="99" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="20" fill="#0B4B55">WAGON WASH</text>
+        <circle cx="80" cy="152" r="22" fill="#10262A"/><circle cx="80" cy="152" r="9" fill="#D7EAEA"/>
+        <circle cx="240" cy="152" r="22" fill="#10262A"/><circle cx="240" cy="152" r="9" fill="#D7EAEA"/>
+        <g fill="#fff" opacity=".85"><ellipse cx="200" cy="98" rx="14" ry="11"/><ellipse cx="186" cy="80" rx="5" ry="7"/><ellipse cx="196" cy="73" rx="5" ry="7"/><ellipse cx="206" cy="73" rx="5" ry="7"/><ellipse cx="215" cy="80" rx="5" ry="7"/></g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="area">
+  <div class="check">
+    <h2>Do we come to your suburb?</h2>
+    <form id="pc" novalidate>
+      <label for="postcode" class="small" style="width:100%;margin:0">Enter your postcode</label>
+      <input id="postcode" inputmode="numeric" maxlength="4" placeholder="e.g. 4350" autocomplete="postal-code">
+      <button class="btn" type="submit">Check</button>
+    </form>
+    <div class="result" id="res" aria-live="polite"></div>
+    <p class="small">Demo: this concept "covers" postcodes 4350–4352 and 4355. A real site uses the groomer's own service area.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="head"><h2>How it works</h2><p>Three steps, zero car rides.</p></div>
+    <div class="how">
+      <div><b>1. Book online</b><p>Pick a day that suits. You'll get a reminder the evening before.</p></div>
+      <div><b>2. We pull up</b><p>The van parks out front. It's self-contained, so we don't need your water or power.</p></div>
+      <div><b>3. Fresh pup returned</b><p>About an hour later, your dog comes back to the door clean, trimmed and calm.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Prices</h2><p>Sample prices for this concept. Every price includes the call-out.</p></div>
+    <div class="menu">
+      <div class="item"><div>Wash &amp; Dry<span>Hydrobath, blow-dry, nails</span></div><strong>$60</strong></div>
+      <div class="item"><div>Full Groom<span>Wash, clip or scissor style, nails, ears</span></div><strong>$95</strong></div>
+      <div class="item"><div>De-shed Treatment<span>For double coats: undercoat removal and wash</span></div><strong>$85</strong></div>
+      <div class="item"><div>Nail Trim Only<span>Quick driveway visit</span></div><strong>$25</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="book" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Ready when your dog is.</h2>
+      <p>On a real site this button opens the groomer's booking calendar.</p>
+      <a class="btn" href="#area">Check my suburb first</a>
+    </div>
+  </div>
+</section>
+
+<footer>Concept design by <a href="../../">Kliqzer Tech</a> · Fictional business, not a real grooming service.</footer>
+
+<script>
+  const covered = ['4350','4351','4352','4355'];
+  document.getElementById('pc').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('postcode').value.trim();
+    const r = document.getElementById('res');
+    if (!/^\d{4}$/.test(v)) { r.className = 'result no'; r.textContent = 'Please enter a 4-digit postcode.'; return; }
+    if (covered.includes(v)) { r.className = 'result ok'; r.textContent = '✅ Yes! We come to ' + v + '. Book online below.'; }
+    else { r.className = 'result no'; r.textContent = 'Not yet, but leave your number and we\'ll tell you when we expand.'; }
+  });
+</script>
+</body>
+</html>
