@@ -17,6 +17,32 @@ addEventListener('scroll', () => head.classList.toggle('scrolled', scrollY > 8),
 // Contact form (FormSubmit): come back to this page and show a thank-you line.
 const next = $('#form-next');
 if (next) next.value = location.href.split(/[?#]/)[0] + '?sent=1#contact';
+const leadForm = $('#lead-form');
+if (leadForm) leadForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = leadForm.querySelector('button[type=submit]');
+  const ok = $('#sent'), err = $('#send-err'), mail = $('#send-mail');
+  ok.hidden = true; err.hidden = true;
+  const data = Object.fromEntries(new FormData(leadForm));
+  if (data._honey) return;
+  btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending…';
+  try {
+    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 12000);
+    const res = await fetch('https://formsubmit.co/ajax/kliqzeroutreach@gmail.com', {
+      method: 'POST', signal: ctrl.signal,
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data)
+    });
+    clearTimeout(t);
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || String(json.success) === 'false') throw new Error(json.message || res.status);
+    leadForm.reset(); ok.hidden = false;
+  } catch (_) {
+    const body = `Name: ${data.name}\nEmail: ${data.email}\nBusiness: ${data.business || '-'}\n\n${data.message}`;
+    mail.href = 'mailto:kliqzeroutreach@gmail.com?subject=' + encodeURIComponent('Project enquiry from ' + data.name) + '&body=' + encodeURIComponent(body);
+    err.hidden = false;
+  } finally { btn.disabled = false; btn.textContent = label; }
+});
 if (new URLSearchParams(location.search).get('sent') === '1') {
   const s = $('#sent'); if (s) s.hidden = false;
 }

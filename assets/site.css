@@ -350,6 +350,8 @@ h2{font-size:clamp(2rem,4.2vw,3.2rem);font-stretch:112%;max-width:18ch}
 .form .hp{position:absolute;left:-9999px;opacity:0}
 .form .magnetic{justify-self:start}
 .sent{color:#BEE8D6;font-weight:500}
+.sent-err{color:#F3C9C2}.sent-err a{color:#fff;font-weight:600}
+.form button:disabled{opacity:.7;cursor:wait}
 .magnetic{display:inline-block;will-change:transform}
 @media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:36px}}
 @media (max-width:640px){.contact{padding:40px 22px}}
