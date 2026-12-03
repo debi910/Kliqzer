@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /concepts/
+
+Sitemap: https://kliqzertech.me/sitemap.xml
