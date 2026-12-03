@@ -17,6 +17,8 @@ addEventListener('scroll', () => head.classList.toggle('scrolled', scrollY > 8),
 // Contact form (FormSubmit): come back to this page and show a thank-you line.
 const next = $('#form-next');
 if (next) next.value = location.href.split(/[?#]/)[0] + '?sent=1#contact';
+// Contact form endpoint: the Kliqzer Apps Script web app. Empty = old FormSubmit route.
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycby_S-UObigk1dutFptLLc1llnh4As-xVbkifhqg7mJ1aQe00Lge0pysKpTa8wliIHU8/exec';
 const leadForm = $('#lead-form');
 if (leadForm) leadForm.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -35,14 +37,17 @@ if (leadForm) leadForm.addEventListener('submit', async (e) => {
   btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending…';
   try {
     const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 9000);
-    const res = await fetch('https://formsubmit.co/ajax/kliqzeroutreach@gmail.com', {
-      method: 'POST', signal: ctrl.signal,
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(data)
-    });
+    data.page = location.pathname;
+    const res = FORM_ENDPOINT
+      ? await fetch(FORM_ENDPOINT, { method: 'POST', signal: ctrl.signal, body: JSON.stringify(data) }) // text/plain: no preflight
+      : await fetch('https://formsubmit.co/ajax/kliqzeroutreach@gmail.com', {
+          method: 'POST', signal: ctrl.signal,
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data)
+        });
     clearTimeout(t);
     const json = await res.json().catch(() => ({}));
-    if (!res.ok || String(json.success) === 'false') throw new Error(json.message || res.status);
+    if (!res.ok || String(json.success) === 'false' || json.ok === false) throw new Error(json.message || res.status);
     leadForm.reset(); ok.hidden = false; ok.scrollIntoView({block:'nearest',behavior:'smooth'});
   } catch (_) {
     const body = `Name: ${data.name}\nEmail: ${data.email}\nBusiness: ${data.business || '-'}\n\n${data.message}`;
