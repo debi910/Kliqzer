@@ -33,7 +33,6 @@ if (leadForm) leadForm.addEventListener('submit', async (e) => {
   const mail = err.querySelector('a');
   ok.hidden = true; err.hidden = true;
   const data = Object.fromEntries(new FormData(leadForm));
-  if (data._honey) return;
   btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending…';
   try {
     const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 9000);
