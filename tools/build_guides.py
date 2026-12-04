@@ -210,7 +210,7 @@ FOOT = """</main>
 <footer>
   <div class="wrap row">
     <span class="brand" style="font-size:.95rem"><img src="/assets/logo-mark-240.png" alt="" width="240" height="151">Kliqzer Tech</span>
-    <span><a href="/guides/">Guides</a> · <a href="mailto:kliqzeroutreach@gmail.com">kliqzeroutreach@gmail.com</a></span>
+    <span><a href="/guides/">Guides</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:kliqzeroutreach@gmail.com">kliqzeroutreach@gmail.com</a></span>
     <span>© 2026 Kliqzer Tech</span>
   </div>
 </footer>
@@ -278,7 +278,7 @@ def main():
         (d / "index.html").write_text(guide_page(g), encoding="utf-8")
     (ROOT / "guides").mkdir(exist_ok=True)
     (ROOT / "guides" / "index.html").write_text(index_page(), encoding="utf-8")
-    urls = [(SITE + "/", "1.0"), (SITE + "/guides/", "0.8")] + [(f"{SITE}/guides/{g['slug']}/", "0.7") for g in GUIDES]
+    urls = [(SITE + "/", "1.0"), (SITE + "/guides/", "0.8")] + [(f"{SITE}/guides/{g['slug']}/", "0.7") for g in GUIDES] + [(SITE + "/privacy/", "0.3")]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>" for u, p in urls]
     sm.append("</urlset>")
